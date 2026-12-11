@@ -176,11 +176,11 @@ def challenge_1():
     # PREMIERE RECOMPENSE
     # --------------------------------
 
-      if st.session_state.challenge_1_solved:
-          st.success("🎉 Bravo ! Première énigme résolue.")
-          st.balloons()
+          if st.session_state.challenge_1_solved:
+              st.success("🎉 Bravo ! Première énigme résolue.")
+              st.balloons()
       
-          st.markdown("""
+              st.markdown("""
     ### 🎁 Ta première découverte
 
     Tu viens de débloquer ta première carte.
@@ -199,12 +199,12 @@ def challenge_1():
     Attention à bien respecter le format !
     """)
 
-        with open("Message1.pdf", "rb") as pdf_file:
+            with open("Message1.pdf", "rb") as pdf_file:
             pdf_bytes = pdf_file.read()
 
-        st.pdf(pdf_bytes)
+            st.pdf(pdf_bytes)
 
-challenge_1()
+    challenge_1()
 
 # ROUTAGE
 if st.session_state.page == "home":

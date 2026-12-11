@@ -295,7 +295,7 @@ def challenge_2():
     if not st.session_state.challenge_2_solved:
         answer = st.text_input(
             "Entre le nombre qui vient ensuite :",
-            placeholder="Exemple : 21"
+            placeholder="Exemple : 17"
         )
 
         if st.button("Valider ma réponse"):

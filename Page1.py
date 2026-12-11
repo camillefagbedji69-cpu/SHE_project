@@ -465,3 +465,25 @@ pages = {
     "challenge_5": challenge_5,
 }
 pages.get(st.session_state.page, home_page)()
+
+
+def reset_progress():
+    """Réinitialise la session et efface les paramètres de progression dans l'URL."""
+    # 1. Vider les paramètres de l'URL
+    for key in ("joueur", "valides"):
+        if key in st.query_params:
+            del st.query_params[key]
+
+    # 2. Remettre les clés de progression à leur valeur initiale
+    st.session_state.page = "home"
+    st.session_state.saved_text = None
+    for i in range(1, 6):
+        st.session_state[f"challenge_{i}_solved"] = False
+
+    # 3. Forcer un nouveau rendu propre
+    st.rerun()
+
+with st.expander("🛠️ Réinitialisation (tests)"):
+    st.caption("Efface le prénom, les énigmes validées et les paramètres de l'URL.")
+    if st.button("Réinitialiser la progression"):
+        reset_progress()

@@ -176,7 +176,7 @@ def challenge_1():
     # PREMIERE RECOMPENSE
     # --------------------------------
 
-          if st.session_state.challenge_1_solved:
+    if st.session_state.challenge_1_solved:
               st.success("🎉 Bravo ! Première énigme résolue.")
               st.balloons()
       

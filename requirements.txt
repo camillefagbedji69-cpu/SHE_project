@@ -1,6 +1,2 @@
 streamlit 
-pandas 
-datetime
-zoneInfo
-re
-pathlib
+pandas

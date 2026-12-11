@@ -13,11 +13,11 @@ TZ = ZoneInfo("Africa/Porto-Novo")
 CSV_PATH = Path("Challenge_date.csv")
 
 RELEASE_HOUR = 8
-RELEASE_AT_1 = datetime(2026, 12, 14, RELEASE_HOUR, 0, tzinfo=TZ)
-RELEASE_AT_2 = datetime(2026, 12, 17, RELEASE_HOUR, 0, tzinfo=TZ)
-RELEASE_AT_3 = datetime(2026, 12, 20, RELEASE_HOUR, 0, tzinfo=TZ)
-RELEASE_AT_4 = datetime(2026, 12, 23, RELEASE_HOUR, 0, tzinfo=TZ)
-RELEASE_AT_5 = datetime(2026, 12, 25, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_1 = datetime(2026, 12, 11, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_2 = datetime(2026, 12, 11, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_3 = datetime(2026, 12, 11, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_4 = datetime(2026, 12, 11, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_5 = datetime(2026, 12, 11, RELEASE_HOUR, 0, tzinfo=TZ)
 
 # Rendus (PDF et liens)
 PDF_PATH_1 = Path("Message1.pdf")

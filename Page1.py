@@ -497,3 +497,7 @@ with st.expander("🛠️ Réinitialisation (tests)"):
     st.caption("Efface le prénom, les énigmes validées et les paramètres de l'URL.")
     if st.button("Réinitialiser la progression"):
         reset_progress()
+
+if st.button("🔄 Actualiser le calendrier"):
+    st.cache_data.clear()
+    st.rerun()

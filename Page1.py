@@ -198,9 +198,9 @@ def challenge_1():
 
     Attention à bien respecter le format !
     """)
-        with open("Message1.pdf", "rb") as pdf_file:
-            pdf_bytes = pdf_file.read()
-        st.pdf(pdf_bytes)
+            with open("Message1.pdf", "rb") as pdf_file:
+                pdf_bytes = pdf_file.read()
+            st.pdf(pdf_bytes)
 
     challenge_1()
 

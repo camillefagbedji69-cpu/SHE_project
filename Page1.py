@@ -252,9 +252,19 @@ def challenge_1():
         """)
 
         if PDF_PATH_1.exists():
-            st.pdf(PDF_PATH_1.read_bytes())
-        else:
-            st.warning("Le fichier Message1.pdf n'est pas encore dans le dossier du projet.")
+            pdf_data = PDF_PATH_1.read_bytes()
+            st.download_button(
+                label="📥 Télécharger / Ouvrir la carte (Message1.pdf)",
+                data=pdf_data,
+                file_name="Message1.pdf",
+                mime="application/pdf",)
+        if hasattr(st, "pdf"):
+            try:
+                st.pdf(pdf_data)
+            except Exception:
+                st.info("Aperçu PDF indisponible dans ce navigateur ; utilise le bouton ci-dessus.")
+else:
+    st.warning("Le fichier Message1.pdf est introuvable dans le dépôt.")
 
         if st.button("Aller au Challenge 2 ➡️"):
             go_to("challenge_2")

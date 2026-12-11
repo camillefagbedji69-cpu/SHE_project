@@ -263,8 +263,8 @@ def challenge_1():
                 st.pdf(pdf_data)
             except Exception:
                 st.info("Aperçu PDF indisponible dans ce navigateur ; utilise le bouton ci-dessus.")
-else:
-    st.warning("Le fichier Message1.pdf est introuvable dans le dépôt.")
+        else:
+            st.warning("Le fichier Message1.pdf est introuvable dans le dépôt.")
 
         if st.button("Aller au Challenge 2 ➡️"):
             go_to("challenge_2")

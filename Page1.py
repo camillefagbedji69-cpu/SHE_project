@@ -10,18 +10,35 @@ st.set_page_config(page_title="Chasse aux trésors de Noël", page_icon="🎄")
 
 # Configuration
 TZ = ZoneInfo("Africa/Porto-Novo")
-RELEASE_HOUR = 8
-RELEASE_AT = datetime(2026, 12, 12, RELEASE_HOUR, 0, tzinfo=TZ)
 CSV_PATH = Path("Challenge_date.csv")
-PDF_PATH = Path("Message1.pdf")
+
+RELEASE_HOUR = 8
+RELEASE_AT_1 = datetime(2026, 12, 14, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_2 = datetime(2026, 12, 17, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_3 = datetime(2026, 12, 20, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_4 = datetime(2026, 12, 23, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_5 = datetime(2026, 12, 25, RELEASE_HOUR, 0, tzinfo=TZ)
+
+# Rendus (PDF et liens)
+PDF_PATH_1 = Path("Message1.pdf")
+PDF_PATH_2 = Path("Message2.pdf")
+PDF_PATH_3 = Path("Message3.pdf")
+PDF_PATH_4 = Path("Message4.pdf")
+PDF_PATH_5 = Path("Message5.pdf")
 
 # Initialisation de session_state
-if "page" not in st.session_state:
-    st.session_state.page = "home"
-if "saved_text" not in st.session_state:
-    st.session_state.saved_text = None
-if "challenge_1_solved" not in st.session_state:
-    st.session_state.challenge_1_solved = False
+defaults = {
+    "page": "home",
+    "saved_text": None,
+    "challenge_1_solved": False,
+    "challenge_2_solved": False,
+    "challenge_3_solved": False,
+    "challenge_4_solved": False,
+    "challenge_5_solved": False,
+}
+for key, default_val in defaults.items():
+    if key not in st.session_state:
+        st.session_state[key] = default_val
 
 
 def go_to(page_name: str):
@@ -97,7 +114,14 @@ def home_page():
             ]
             upcoming = [dt for dt in releases if dt > now]
         else:
-            upcoming = [RELEASE_AT] if RELEASE_AT > now else []
+            all_releases = [
+                RELEASE_AT_1,
+                RELEASE_AT_2,
+                RELEASE_AT_3,
+                RELEASE_AT_4,
+                RELEASE_AT_5,
+            ]
+            upcoming = [dt for dt in all_releases if dt > now]
 
         if not upcoming:
             st.success("Toutes les épreuves ont été publiées !")
@@ -122,8 +146,19 @@ def home_page():
 
     # 5. Accès à l'aventure
     if st.session_state.saved_text:
-        if st.button("Commencer l'aventure 🔐"):
-            go_to("challenge_1")
+        st.subheader("🗺️ Accès aux épreuves")
+        cols = st.columns(5)
+        labels = [
+            ("Challenge 1 🔐", "challenge_1"),
+            ("Challenge 2 🧩", "challenge_2"),
+            ("Challenge 3 ✨", "challenge_3"),
+            ("Challenge 4 🎁", "challenge_4"),
+            ("Challenge 5 🏆", "challenge_5"),
+        ]
+        for col, (label, target_page) in zip(cols, labels):
+            with col:
+                if st.button(label, use_container_width=True):
+                    go_to(target_page)
     else:
         st.info("Enregistre d'abord ton petit nom pour commencer !")
 
@@ -136,12 +171,12 @@ def challenge_1():
 
     now = datetime.now(TZ)
 
-    if now < RELEASE_AT:
+    if now < RELEASE_AT_1:
         st.info(
             "Cette énigme n'est pas encore disponible. "
             "La patience est aussi une qualité de détective !"
         )
-        st.write(f"Publication prévue le {RELEASE_AT.strftime('%d/%m/%Y à %H:%M')}.")
+        st.write(f"Publication prévue le {RELEASE_AT_1.strftime('%d/%m/%Y à %H:%M')}.")
         return
 
     st.markdown("""
@@ -184,21 +219,226 @@ def challenge_1():
 
         Le mot de passe est constitué de :
 
-        - Une variante de ton prénom (Facebook) ;
-        - Un underscore (`_`) ;
-        - Les trois chiffres que tu viens de trouver collés (`abc`).
+- Une variante de ton prénom (Facebook) ;
+- Un underscore (`_`) ;
+- Les trois chiffres que tu viens de trouver collés (`abc`).
 
         Attention à bien respecter le format !
         """)
 
-        if PDF_PATH.exists():
-            st.pdf(PDF_PATH.read_bytes())
+        if PDF_PATH_1.exists():
+            st.pdf(PDF_PATH_1.read_bytes())
         else:
             st.warning("Le fichier Message1.pdf n'est pas encore dans le dossier du projet.")
 
+        if st.button("Aller au Challenge 2 ➡️"):
+            go_to("challenge_2")
+
+
+def challenge_2():
+    st.title("🔐 Challenge 2 — Le second verrou")
+
+    if st.button("⬅️ Retour à l'accueil"):
+        go_to("home")
+
+    now = datetime.now(TZ)
+
+    if now < RELEASE_AT_2:
+        st.info(
+            "Cette énigme n'est pas encore disponible. "
+            "La patience est aussi une qualité de détective !"
+        )
+        st.write(f"Publication prévue le {RELEASE_AT_2.strftime('%d/%m/%Y à %H:%M')}.")
+        return
+
+    st.markdown("""
+    ### Deuxième énigme
+
+    Quel nombre vient ensuite : 2, 3, 5, 8, 13… ?
+    """)
+
+    if not st.session_state.challenge_2_solved:
+        answer = st.text_input(
+            "Entre le nombre qui vient ensuite :",
+            placeholder="Exemple : 21"
+        )
+
+        if st.button("Valider ma réponse"):
+            numbers = tuple(map(int, re.findall(r"-?\d+", answer)))
+            if 21 in numbers:
+                st.session_state.challenge_2_solved = True
+                st.rerun()
+            else:
+                st.error("Pas encore ! Essaie un autre chiffre. 😏")
+
+    if st.session_state.challenge_2_solved:
+        st.success("🎉 Bravo ! Deuxième énigme résolue.")
+        st.balloons()
+
+        st.markdown("""
+        ### 🎁 Ta deuxième découverte
+
+        Tu viens de débloquer ta deuxième carte.
+
+        Elle contient un message particulier.
+        Pour la découvrir, il te faudra un dernier petit effort.
+
+        **Ton prochain indice :**
+
+        Le mot de passe est la série précédente avec le dernier chiffre (`235813?`).
+        """)
+
+        password = st.text_input("Entrez le mot de passe")
+        if password.strip() == "23581321":
+            st.markdown(
+                "Rendez-vous sur ce lien pour votre surprise : "
+                "[Voir la surprise](https://youtu.be/zjCNV0_ycSI?si=T9BrO4t-ViOF1Rhp)"
+            )
+            if PDF_PATH_2.exists():
+                st.pdf(PDF_PATH_2.read_bytes())
+        elif password.strip():
+            st.warning("Veuillez réessayer")
+
+        if st.button("Aller au Challenge 3 ➡️"):
+            go_to("challenge_3")
+
+
+def challenge_3():
+    st.title("🔐 Challenge 3 — Le troisième verrou")
+
+    if st.button("⬅️ Retour à l'accueil"):
+        go_to("home")
+
+    now = datetime.now(TZ)
+
+    if now < RELEASE_AT_3:
+        st.info(
+            "Je te vois. Sois patiente, ton trésor germe comme une graine sous terre."
+        )
+        st.write(f"Publication prévue le {RELEASE_AT_3.strftime('%d/%m/%Y à %H:%M')}.")
+        return
+
+    st.markdown("""
+    ### Troisième énigme
+
+    *(À compléter : écris ici l'énigme du Challenge 3.)*
+    """)
+
+    if not st.session_state.challenge_3_solved:
+        answer = st.text_input("Ta réponse :", placeholder="Écris ta réponse ici...")
+        if st.button("Valider ma réponse"):
+            # À adapter selon la bonne réponse attendue
+            if answer.strip().lower() == "reponse_3":
+                st.session_state.challenge_3_solved = True
+                st.rerun()
+            else:
+                st.error("Pas encore ! Réessaie. 😏")
+
+    if st.session_state.challenge_3_solved:
+        st.success("🎉 Bravo ! Troisième énigme résolue.")
+        st.balloons()
+
+        # Exemple de rendu : PDF ou lien externe
+        if PDF_PATH_3.exists():
+            st.pdf(PDF_PATH_3.read_bytes())
+        else:
+            st.info("Rendu du Challenge 3 à compléter (PDF ou lien).")
+
+        if st.button("Aller au Challenge 4 ➡️"):
+            go_to("challenge_4")
+
+
+def challenge_4():
+    st.title("🔐 Challenge 4 — Le quatrième verrou")
+
+    if st.button("⬅️ Retour à l'accueil"):
+        go_to("home")
+
+    now = datetime.now(TZ)
+
+    if now < RELEASE_AT_4:
+        st.info("Cette énigme n'est pas encore disponible. La patience est aussi une qualité de détective !")
+        st.write(f"Publication prévue le {RELEASE_AT_4.strftime('%d/%m/%Y à %H:%M')}.")
+        return
+
+    st.markdown("""
+    ### Quatrième énigme
+
+    *(À compléter : écris ici l'énigme du Challenge 4.)*
+    """)
+
+    if not st.session_state.challenge_4_solved:
+        answer = st.text_input("Ta réponse :", placeholder="Écris ta réponse ici...")
+        if st.button("Valider ma réponse"):
+            # À adapter selon la bonne réponse attendue
+            if answer.strip().lower() == "reponse_4":
+                st.session_state.challenge_4_solved = True
+                st.rerun()
+            else:
+                st.error("Pas encore ! Réessaie. 😏")
+
+    if st.session_state.challenge_4_solved:
+        st.success("🎉 Bravo ! Quatrième énigme résolue.")
+        st.balloons()
+
+        # Exemple de rendu : PDF ou lien externe
+        if PDF_PATH_4.exists():
+            st.pdf(PDF_PATH_4.read_bytes())
+        else:
+            st.info("Rendu du Challenge 4 à compléter (PDF ou lien).")
+
+        if st.button("Aller au Challenge 5 ➡️"):
+            go_to("challenge_5")
+
+
+def challenge_5():
+    st.title("🏆 Challenge 5 — Le trésor de Noël")
+
+    if st.button("⬅️ Retour à l'accueil"):
+        go_to("home")
+
+    now = datetime.now(TZ)
+
+    if now < RELEASE_AT_5:
+        st.info("La dernière étape n'a pas encore sonné !")
+        st.write(f"Publication prévue le {RELEASE_AT_5.strftime('%d/%m/%Y à %H:%M')}.")
+        return
+
+    st.markdown("""
+    ### Cinquième énigme
+
+    *(À compléter : écris ici l'énigme finale du Challenge 5.)*
+    """)
+
+    if not st.session_state.challenge_5_solved:
+        answer = st.text_input("Ta réponse finale :", placeholder="Écris ta réponse ici...")
+        if st.button("Valider ma réponse finale"):
+            # À adapter selon la bonne réponse attendue
+            if answer.strip().lower() == "reponse_5":
+                st.session_state.challenge_5_solved = True
+                st.rerun()
+            else:
+                st.error("Pas encore ! Réessaie. 🎄")
+
+    if st.session_state.challenge_5_solved:
+        st.success("🎄 Bravo ! Tu as terminé la chasse aux trésors de Noël !")
+        st.snow()
+        st.balloons()
+
+        # Exemple de rendu : PDF ou lien final
+        if PDF_PATH_5.exists():
+            st.pdf(PDF_PATH_5.read_bytes())
+        else:
+            st.info("Rendu final du Challenge 5 à compléter (PDF, lien ou message final).")
+
 
 # ROUTAGE
-if st.session_state.page == "home":
-    home_page()
-elif st.session_state.page == "challenge_1":
-    challenge_1()
+pages = {
+    "home": home_page,
+    "challenge_1": challenge_1,
+    "challenge_2": challenge_2,
+    "challenge_3": challenge_3,
+    "challenge_4": challenge_4,
+    "challenge_5": challenge_5,
+}
+pages.get(st.session_state.page, home_page)()

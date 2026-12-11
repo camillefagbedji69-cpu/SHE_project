@@ -26,19 +26,42 @@ PDF_PATH_3 = Path("Message3.pdf")
 PDF_PATH_4 = Path("Message4.pdf")
 PDF_PATH_5 = Path("Message5.pdf")
 
-# Initialisation de session_state
+# Lecture des paramètres d'URL au chargement
+query_name = st.query_params.get("joueur", "").strip()
+query_solved_raw = st.query_params.get("valides", "")
+query_solved_ids = {
+    int(x) for x in query_solved_raw.split(",") if x.strip().isdigit()
+}
+
+# Initialisation unique de session_state
 defaults = {
     "page": "home",
-    "saved_text": None,
-    "challenge_1_solved": False,
-    "challenge_2_solved": False,
-    "challenge_3_solved": False,
-    "challenge_4_solved": False,
-    "challenge_5_solved": False,
+    "saved_text": query_name if query_name else None,
+    "challenge_1_solved": 1 in query_solved_ids,
+    "challenge_2_solved": 2 in query_solved_ids,
+    "challenge_3_solved": 3 in query_solved_ids,
+    "challenge_4_solved": 4 in query_solved_ids,
+    "challenge_5_solved": 5 in query_solved_ids,
 }
 for key, default_val in defaults.items():
     if key not in st.session_state:
         st.session_state[key] = default_val
+
+
+def sync_progress_to_url():
+    """Met à jour l'URL avec le prénom et les numéros de challenges résolus."""
+    if st.session_state.saved_text:
+        st.query_params["joueur"] = st.session_state.saved_text
+
+    solved_nums = [
+        str(i)
+        for i in range(1, 6)
+        if st.session_state.get(f"challenge_{i}_solved", False)
+    ]
+    if solved_nums:
+        st.query_params["valides"] = ",".join(solved_nums)
+    elif "valides" in st.query_params:
+        del st.query_params["valides"]
 
 
 def go_to(page_name: str):
@@ -65,6 +88,7 @@ def home_page():
         user_input = st.text_input("Entrez votre petit nom :")
         if st.button("Enregistrer") and user_input.strip():
             st.session_state.saved_text = user_input.strip()
+            sync_progress_to_url()
             st.rerun()
     else:
         st.success(f"Bienvenue, {st.session_state.saved_text} !")
@@ -199,6 +223,7 @@ def challenge_1():
             numbers = tuple(map(int, re.findall(r"-?\d+", answer)))
             if numbers == (3, 4, 5):
                 st.session_state.challenge_1_solved = True
+                sync_progress_to_url()
                 st.rerun()
             else:
                 st.error("Pas encore ! Essaie une autre combinaison. 😏")
@@ -267,6 +292,7 @@ def challenge_2():
             numbers = tuple(map(int, re.findall(r"-?\d+", answer)))
             if 21 in numbers:
                 st.session_state.challenge_2_solved = True
+                sync_progress_to_url()
                 st.rerun()
             else:
                 st.error("Pas encore ! Essaie un autre chiffre. 😏")
@@ -327,9 +353,9 @@ def challenge_3():
     if not st.session_state.challenge_3_solved:
         answer = st.text_input("Ta réponse :", placeholder="Écris ta réponse ici...")
         if st.button("Valider ma réponse"):
-            # À adapter selon la bonne réponse attendue
             if answer.strip().lower() == "reponse_3":
                 st.session_state.challenge_3_solved = True
+                sync_progress_to_url()
                 st.rerun()
             else:
                 st.error("Pas encore ! Réessaie. 😏")
@@ -338,7 +364,6 @@ def challenge_3():
         st.success("🎉 Bravo ! Troisième énigme résolue.")
         st.balloons()
 
-        # Exemple de rendu : PDF ou lien externe
         if PDF_PATH_3.exists():
             st.pdf(PDF_PATH_3.read_bytes())
         else:
@@ -370,9 +395,9 @@ def challenge_4():
     if not st.session_state.challenge_4_solved:
         answer = st.text_input("Ta réponse :", placeholder="Écris ta réponse ici...")
         if st.button("Valider ma réponse"):
-            # À adapter selon la bonne réponse attendue
             if answer.strip().lower() == "reponse_4":
                 st.session_state.challenge_4_solved = True
+                sync_progress_to_url()
                 st.rerun()
             else:
                 st.error("Pas encore ! Réessaie. 😏")
@@ -381,7 +406,6 @@ def challenge_4():
         st.success("🎉 Bravo ! Quatrième énigme résolue.")
         st.balloons()
 
-        # Exemple de rendu : PDF ou lien externe
         if PDF_PATH_4.exists():
             st.pdf(PDF_PATH_4.read_bytes())
         else:
@@ -413,9 +437,9 @@ def challenge_5():
     if not st.session_state.challenge_5_solved:
         answer = st.text_input("Ta réponse finale :", placeholder="Écris ta réponse ici...")
         if st.button("Valider ma réponse finale"):
-            # À adapter selon la bonne réponse attendue
             if answer.strip().lower() == "reponse_5":
                 st.session_state.challenge_5_solved = True
+                sync_progress_to_url()
                 st.rerun()
             else:
                 st.error("Pas encore ! Réessaie. 🎄")
@@ -425,7 +449,6 @@ def challenge_5():
         st.snow()
         st.balloons()
 
-        # Exemple de rendu : PDF ou lien final
         if PDF_PATH_5.exists():
             st.pdf(PDF_PATH_5.read_bytes())
         else:

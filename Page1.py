@@ -17,8 +17,8 @@ RELEASE_HOUR = 8
 RELEASE_AT_1 = datetime(2026, 12, 11, RELEASE_HOUR, 0, tzinfo=TZ)
 RELEASE_AT_2 = datetime(2026, 12, 11, RELEASE_HOUR, 0, tzinfo=TZ)
 RELEASE_AT_3 = datetime(2026, 12, 11, RELEASE_HOUR, 0, tzinfo=TZ)
-RELEASE_AT_4 = datetime(2026, 12, 21, RELEASE_HOUR, 0, tzinfo=TZ)
-RELEASE_AT_5 = datetime(2026, 12, 21, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_4 = datetime(2026, 12, 11, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_5 = datetime(2026, 12, 11, RELEASE_HOUR, 0, tzinfo=TZ)
 
 # Rendus (PDF, images et médias)
 PDF_PATH_1 = Path("Message1.pdf")

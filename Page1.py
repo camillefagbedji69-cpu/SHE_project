@@ -11,6 +11,7 @@ st.set_page_config(page_title="Chasse aux trésors de Noël", page_icon="🎄")
 # Configuration
 TZ = ZoneInfo("Africa/Porto-Novo")
 CSV_PATH = Path("Challenge_date.csv")
+CHRISTMAS_VIDEO_URL = "https://youtu.be/yXQViqx6GMY?si=2ye379erF1kEolRw"
 
 RELEASE_HOUR = 8
 RELEASE_AT_1 = datetime(2026, 12, 13, RELEASE_HOUR, 0, tzinfo=TZ)
@@ -19,12 +20,12 @@ RELEASE_AT_3 = datetime(2026, 12, 19, RELEASE_HOUR, 0, tzinfo=TZ)
 RELEASE_AT_4 = datetime(2026, 12, 22, RELEASE_HOUR, 0, tzinfo=TZ)
 RELEASE_AT_5 = datetime(2026, 12, 25, RELEASE_HOUR, 0, tzinfo=TZ)
 
-# Rendus (PDF et liens)
+# Rendus (PDF, images et médias)
 PDF_PATH_1 = Path("Message1.pdf")
 PDF_PATH_2 = Path("Message2.pdf")
-PDF_PATH_3 = Path("Message3.pdf")
+IMG_PATH_3 = Path("Photo1.png")
 PDF_PATH_4 = Path("Message4.pdf")
-PDF_PATH_5 = Path("Message5.pdf")
+CARD_PATH_5 = Path("Message5.pdf")
 
 # Lecture des paramètres d'URL au chargement
 query_name = st.query_params.get("joueur", "").strip()
@@ -75,7 +76,7 @@ def load_data(file_path: Path) -> pd.DataFrame:
     data["Date"] = pd.to_datetime(
         data["Date"],
         dayfirst=True,
-        errors="raise"
+        errors="raise",
     ).dt.date
     return data.sort_values("Date")
 
@@ -121,7 +122,7 @@ def home_page():
         st.dataframe(
             df[colonnes_publiques],
             hide_index=True,
-            width="stretch"
+            width="stretch",
         )
 
     # 4. Compte à rebours
@@ -216,7 +217,7 @@ def challenge_1():
     if not st.session_state.challenge_1_solved:
         answer = st.text_input(
             "Entre les trois nombres :",
-            placeholder="Exemple : 1, 2, 3"
+            placeholder="Exemple : 1, 2, 3",
         )
 
         if st.button("Valider ma réponse"):
@@ -257,12 +258,13 @@ def challenge_1():
                 label="📥 Télécharger / Ouvrir la carte (Message1.pdf)",
                 data=pdf_data,
                 file_name="Message1.pdf",
-                mime="application/pdf",)
-        if hasattr(st, "pdf"):
-            try:
-                st.pdf(pdf_data)
-            except Exception:
-                st.info("Aperçu PDF indisponible dans ce navigateur ; utilise le bouton ci-dessus.")
+                mime="application/pdf",
+            )
+            if hasattr(st, "pdf"):
+                try:
+                    st.pdf(pdf_data)
+                except Exception:
+                    st.info("Aperçu PDF indisponible dans ce navigateur ; utilise le bouton ci-dessus.")
         else:
             st.warning("Le fichier Message1.pdf est introuvable dans le dépôt.")
 
@@ -295,7 +297,7 @@ def challenge_2():
     if not st.session_state.challenge_2_solved:
         answer = st.text_input(
             "Entre le nombre qui vient ensuite :",
-            placeholder="Exemple : 17"
+            placeholder="Exemple : 17",
         )
 
         if st.button("Valider ma réponse"):
@@ -331,7 +333,13 @@ def challenge_2():
                 "[Voir la surprise](https://youtu.be/zjCNV0_ycSI?si=T9BrO4t-ViOF1Rhp)"
             )
             if PDF_PATH_2.exists():
-                st.pdf(PDF_PATH_2.read_bytes())
+                pdf_2_data = PDF_PATH_2.read_bytes()
+                st.download_button(
+                    label="📥 Télécharger / Ouvrir la carte (Message2.pdf)",
+                    data=pdf_2_data,
+                    file_name="Message2.pdf",
+                    mime="application/pdf",
+                )
         elif password.strip():
             st.warning("Veuillez réessayer")
 
@@ -356,14 +364,14 @@ def challenge_3():
 
     st.markdown("""
     ### Troisième énigme
-
-    *(À compléter : écris ici l'énigme du Challenge 3.)*
+    Je suis une petite forêt qui pousse dans l'eau. Mes racines sont dans des lagunes ou des lacs.
+    Qui suis-je ?
     """)
 
     if not st.session_state.challenge_3_solved:
         answer = st.text_input("Ta réponse :", placeholder="Écris ta réponse ici...")
         if st.button("Valider ma réponse"):
-            if answer.strip().lower() == "reponse_3":
+            if answer.strip().lower() in {"mangrove", "mangroves"}:
                 st.session_state.challenge_3_solved = True
                 sync_progress_to_url()
                 st.rerun()
@@ -374,10 +382,15 @@ def challenge_3():
         st.success("🎉 Bravo ! Troisième énigme résolue.")
         st.balloons()
 
-        if PDF_PATH_3.exists():
-            st.pdf(PDF_PATH_3.read_bytes())
+        if IMG_PATH_3.exists():
+            st.image(IMG_PATH_3, caption="Photo 1")
+            st.markdown("""
+            *DD* : Moi je veux te voir ! 😭
+
+            *Boris* : Très bien, je vais arranger ça !
+            """)
         else:
-            st.info("Rendu du Challenge 3 à compléter (PDF ou lien).")
+            st.info("Rendu du Challenge 3 à compléter (image, PDF ou lien).")
 
         if st.button("Aller au Challenge 4 ➡️"):
             go_to("challenge_4")
@@ -398,14 +411,15 @@ def challenge_4():
 
     st.markdown("""
     ### Quatrième énigme
+    _Macte **a**nimo, generose p**u**er ! sic itur **a**d astra_
 
-    *(À compléter : écris ici l'énigme du Challenge 4.)*
+    Courage noble enfant ! C'est ainsi qu'on s'élève ve**r**s les étoiles.
     """)
 
     if not st.session_state.challenge_4_solved:
         answer = st.text_input("Ta réponse :", placeholder="Écris ta réponse ici...")
         if st.button("Valider ma réponse"):
-            if answer.strip().lower() == "reponse_4":
+            if answer.strip().lower() == "aura":
                 st.session_state.challenge_4_solved = True
                 sync_progress_to_url()
                 st.rerun()
@@ -417,9 +431,15 @@ def challenge_4():
         st.balloons()
 
         if PDF_PATH_4.exists():
-            st.pdf(PDF_PATH_4.read_bytes())
+            pdf_4_data = PDF_PATH_4.read_bytes()
+            st.download_button(
+                label="📥 Télécharger / Ouvrir la carte (Message4.pdf)",
+                data=pdf_4_data,
+                file_name="Message4.pdf",
+                mime="application/pdf",
+            )
         else:
-            st.info("Rendu du Challenge 4 à compléter (PDF ou lien).")
+            st.info("🎁 Rendu du Challenge 4 à ajouter ici (message, lien ou carte).")
 
         if st.button("Aller au Challenge 5 ➡️"):
             go_to("challenge_5")
@@ -440,29 +460,43 @@ def challenge_5():
 
     st.markdown("""
     ### Cinquième énigme
+    Bienvenu au tout dernier défi. Du chemin a été parcouru depuis le premier challenge jusqu'à celui-ci.
+    Cette fois-ci, traduisez le message suivant :
 
-    *(À compléter : écris ici l'énigme finale du Challenge 5.)*
+    **A, B, C, D, E, F, G, H, I, J, K, M, N, O, P, Q, R, S, T, V, W, X, Y, Z**.
+
+    Indice : Regardez la lettre manquante.
     """)
 
     if not st.session_state.challenge_5_solved:
         answer = st.text_input("Ta réponse finale :", placeholder="Écris ta réponse ici...")
         if st.button("Valider ma réponse finale"):
-            if answer.strip().lower() == "reponse_5":
+            if answer.strip().lower() in {"noël", "noel"}:
                 st.session_state.challenge_5_solved = True
                 sync_progress_to_url()
                 st.rerun()
             else:
                 st.error("Pas encore ! Réessaie. 🎄")
+                
+        if st.session_state.challenge_5_solved:
+            st.success("🎄 Bravo ! Tu as terminé la chasse aux trésors de Noël !")
+            st.snow()
+            st.balloons()
+            if CARD_PATH_5.exists():
+                if CARD_PATH_5.suffix.lower() == ".pdf":
+                    st.download_button(
+                    label="📥 Télécharger la carte de Noël",
+                    data=CARD_PATH_5.read_bytes(),
+                    file_name=CARD_PATH_5.name,
+                    mime="application/pdf",
+                )
+                    else:
+                        st.image(CARD_PATH_5, caption="Joyeux Noël !")
 
-    if st.session_state.challenge_5_solved:
-        st.success("🎄 Bravo ! Tu as terminé la chasse aux trésors de Noël !")
-        st.snow()
-        st.balloons()
-
-        if PDF_PATH_5.exists():
-            st.pdf(PDF_PATH_5.read_bytes())
-        else:
-            st.info("Rendu final du Challenge 5 à compléter (PDF, lien ou message final).")
+        st.markdown("🎁 Pour clôturer cette chasse aux trésors en musique :")
+        st.link_button(
+            "🎶 Ouvrir la surprise musicale de Noël",
+            CHRISTMAS_VIDEO_URL,)
 
 
 # ROUTAGE
@@ -479,19 +513,17 @@ pages.get(st.session_state.page, home_page)()
 
 def reset_progress():
     """Réinitialise la session et efface les paramètres de progression dans l'URL."""
-    # 1. Vider les paramètres de l'URL
     for key in ("joueur", "valides"):
         if key in st.query_params:
             del st.query_params[key]
 
-    # 2. Remettre les clés de progression à leur valeur initiale
     st.session_state.page = "home"
     st.session_state.saved_text = None
     for i in range(1, 6):
         st.session_state[f"challenge_{i}_solved"] = False
 
-    # 3. Forcer un nouveau rendu propre
     st.rerun()
+
 
 with st.expander("🛠️ Réinitialisation (tests)"):
     st.caption("Efface le prénom, les énigmes validées et les paramètres de l'URL.")

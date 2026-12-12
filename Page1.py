@@ -490,7 +490,7 @@ def challenge_5():
                     file_name=CARD_PATH_5.name,
                     mime="application/pdf",
                 )
-                    else:
+                else:
                         st.image(CARD_PATH_5, caption="Joyeux Noël !")
 
         st.markdown("🎁 Pour clôturer cette chasse aux trésors en musique :")

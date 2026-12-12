@@ -25,7 +25,7 @@ PDF_PATH_1 = Path("Message1.pdf")
 PDF_PATH_2 = Path("Message2.pdf")
 IMG_PATH_3 = Path("Photo1.png")
 PDF_PATH_4 = Path("Message4.pdf")
-CARD_PATH_5 = Path("Message5.pdf")
+CARD_PATH_5 = Path("Message5.png")
 
 # Lecture des paramètres d'URL au chargement
 query_name = st.query_params.get("joueur", "").strip()
@@ -483,15 +483,7 @@ def challenge_5():
             st.snow()
             st.balloons()
             if CARD_PATH_5.exists():
-                if CARD_PATH_5.suffix.lower() == ".pdf":
-                    st.download_button(
-                    label="📥 Télécharger la carte de Noël",
-                    data=CARD_PATH_5.read_bytes(),
-                    file_name=CARD_PATH_5.name,
-                    mime="application/pdf",
-                )
-                else:
-                        st.image(CARD_PATH_5, caption="Joyeux Noël !")
+                st.image(CARD_PATH_5, caption="Joyeux Noël !")
 
         st.markdown("🎁 Pour clôturer cette chasse aux trésors en musique :")
         st.link_button(

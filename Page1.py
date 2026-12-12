@@ -467,7 +467,6 @@ def challenge_5():
 
     Indice : Regardez la lettre manquante.
     """)
-
     if not st.session_state.challenge_5_solved:
         answer = st.text_input("Ta réponse finale :", placeholder="Écris ta réponse ici...")
         if st.button("Valider ma réponse finale"):
@@ -477,18 +476,22 @@ def challenge_5():
                 st.rerun()
             else:
                 st.error("Pas encore ! Réessaie. 🎄")
-                
-        if st.session_state.challenge_5_solved:
-            st.success("🎄 Bravo ! Tu as terminé la chasse aux trésors de Noël !")
-            st.snow()
-            st.balloons()
-            if CARD_PATH_5.exists():
-                st.image(CARD_PATH_5, caption="Joyeux Noël !")
+
+    if st.session_state.challenge_5_solved:
+        st.success("🎄 Bravo ! Tu as terminé la chasse aux trésors de Noël !")
+        st.snow()
+        st.balloons()
+
+        if CARD_PATH_5.exists():
+            st.image(CARD_PATH_5, caption="Joyeux Noël !")
+        else:
+            st.warning("La carte Message5.png est introuvable dans le dépôt.")
 
         st.markdown("🎁 Pour clôturer cette chasse aux trésors en musique :")
         st.link_button(
             "🎶 Ouvrir la surprise musicale de Noël",
-            CHRISTMAS_VIDEO_URL,)
+            CHRISTMAS_VIDEO_URL,
+        )
 
 
 # ROUTAGE

@@ -93,6 +93,9 @@ def home_page():
             st.rerun()
     else:
         st.success(f"Bienvenue, {st.session_state.saved_text} !")
+        st.info(
+            "Ta progression s'enregistre dans l'adresse de la page. "
+            "Reviens toujours via ce lien à travers ton historique (et pas le lien brut de départ) pour retrouver tes défis validés.")
 
     # 2. Présentation
     st.markdown("""

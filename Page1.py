@@ -13,18 +13,18 @@ TZ = ZoneInfo("Africa/Porto-Novo")
 CSV_PATH = Path("Challenge_date.csv")
 CHRISTMAS_VIDEO_URL = "https://youtu.be/yXQViqx6GMY?si=2ye379erF1kEolRw"
 
-RELEASE_HOUR = 8
-RELEASE_AT_1 = datetime(2026, 12, 13, RELEASE_HOUR, 0, tzinfo=TZ)
-RELEASE_AT_2 = datetime(2026, 12, 16, RELEASE_HOUR, 0, tzinfo=TZ)
-RELEASE_AT_3 = datetime(2026, 12, 19, RELEASE_HOUR, 0, tzinfo=TZ)
-RELEASE_AT_4 = datetime(2026, 12, 22, RELEASE_HOUR, 0, tzinfo=TZ)
-RELEASE_AT_5 = datetime(2026, 12, 25, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_HOUR = 0
+RELEASE_AT_1 = datetime(2026, 12, 11, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_2 = datetime(2026, 12, 11, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_3 = datetime(2026, 12, 11, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_4 = datetime(2026, 12, 21, RELEASE_HOUR, 0, tzinfo=TZ)
+RELEASE_AT_5 = datetime(2026, 12, 21, RELEASE_HOUR, 0, tzinfo=TZ)
 
 # Rendus (PDF, images et médias)
 PDF_PATH_1 = Path("Message1.pdf")
 PDF_PATH_2 = Path("Message2.pdf")
 IMG_PATH_3 = Path("Photo1.png")
-PDF_PATH_4 = Path("Message4.pdf")
+PDF_PATH_4 = Path("Message4.jpg")
 CARD_PATH_5 = Path("Message5.png")
 
 # Lecture des paramètres d'URL au chargement
@@ -429,18 +429,8 @@ def challenge_4():
     if st.session_state.challenge_4_solved:
         st.success("🎉 Bravo ! Quatrième énigme résolue.")
         st.balloons()
-
-        if PDF_PATH_4.exists():
-            pdf_4_data = PDF_PATH_4.read_bytes()
-            st.download_button(
-                label="📥 Télécharger / Ouvrir la carte (Message4.pdf)",
-                data=pdf_4_data,
-                file_name="Message4.pdf",
-                mime="application/pdf",
-            )
-        else:
-            st.info("🎁 Rendu du Challenge 4 à ajouter ici (message, lien ou carte).")
-
+        st.image(PDF_PATH_4, caption = "AURA 👑" 
+                 
         if st.button("Aller au Challenge 5 ➡️"):
             go_to("challenge_5")
 
@@ -520,6 +510,13 @@ def reset_progress():
     st.rerun()
 
 
+with st.expander("🛠️ Réinitialisation (tests)"):
+    st.caption("Efface le prénom, les énigmes validées et les paramètres de l'URL.")
+    if st.button("Réinitialiser la progression"):
+        reset_progress()
 if st.button("🔄 Actualiser le calendrier"):
     st.cache_data.clear()
     st.rerun()
+
+with st.bottom:
+    st.caption("Developed with ❤ by Boris Camille FAGBEDJI.")

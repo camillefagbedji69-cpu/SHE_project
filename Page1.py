@@ -429,7 +429,7 @@ def challenge_4():
     if st.session_state.challenge_4_solved:
         st.success("🎉 Bravo ! Quatrième énigme résolue.")
         st.balloons()
-        st.image(PDF_PATH_4, caption = "AURA 👑" 
+        st.image(PDF_PATH_4, caption = "AURA 👑")
                  
         if st.button("Aller au Challenge 5 ➡️"):
             go_to("challenge_5")
